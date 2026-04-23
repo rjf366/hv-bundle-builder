@@ -1,7 +1,6 @@
-{{ 'bundle-builder.css' | asset_url | stylesheet_tag }}
+<link rel="stylesheet" href="{{ 'bundle-builder.css' | asset_url }}">
 
 <script>
-  window.HV_ASSET_BASE = '{{ "placeholder" | asset_url | remove: "placeholder" }}';
   window.HV_CUSTOMER = {{ customer | json }};
 </script>
 
@@ -104,7 +103,7 @@
   </div>
 </div>
 
-{{ 'bundle-builder.js' | asset_url | script_tag }}
+<script src="{{ 'bundle-builder.js' | asset_url }}" defer></script>
 
 {% schema %}
 {

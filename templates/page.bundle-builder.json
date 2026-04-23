@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "bundle-builder": {
+      "type": "bundle-builder",
+      "settings": {}
+    }
+  },
+  "order": ["bundle-builder"]
+}
