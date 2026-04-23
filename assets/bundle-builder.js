@@ -1,10 +1,10 @@
-// ═══════════════════════════════════════════════════════════════════════════════
-// FLAVOR CONFIG — Edit this block to update flavors, variant IDs, and copy.
+// ===============================================================================
+// FLAVOR CONFIG - Edit this block to update flavors, variant IDs, and copy.
 // To add a flavor: duplicate an entry, fill in all fields, set variantId.
 // To remove a placeholder: replace null variantId with the real one and
 //   update name, emoji, accentColor, description, and nutrition.
-// IMPORTANT: nutrition values are placeholders — update per actual label.
-// ═══════════════════════════════════════════════════════════════════════════════
+// IMPORTANT: nutrition values are placeholders - update per actual label.
+// ===============================================================================
 
 const FLAVOR_CONFIG = [
   {
@@ -14,7 +14,7 @@ const FLAVOR_CONFIG = [
     emoji: "🍦",
     accentColor: "#E5D9C0",
     description:
-      "Smooth, creamy, and grounded in real vanilla — this is your everyday shake done right. Thirty grams of clean protein make it as satisfying post-workout as it is first thing in the morning.",
+      "Smooth, creamy, and grounded in real vanilla - this is your everyday shake done right. Thirty grams of clean protein make it as satisfying post-workout as it is first thing in the morning.",
     nutrition: {
       servingSize: "1 scoop (45g)",
       calories: 160,
@@ -68,7 +68,7 @@ const FLAVOR_CONFIG = [
     emoji: "🍓",
     accentColor: "#F2A0A0",
     description:
-      "Bright, fresh strawberry flavor built from real fruit concentrates — no artificial anything. Pair it with a handful of ice and you've got thirty grams of protein that tastes like a summer smoothie.",
+      "Bright, fresh strawberry flavor built from real fruit concentrates - no artificial anything. Pair it with a handful of ice and you've got thirty grams of protein that tastes like a summer smoothie.",
     nutrition: {
       servingSize: "1 scoop (45g)",
       calories: 160,
@@ -95,7 +95,7 @@ const FLAVOR_CONFIG = [
     emoji: "🫐",
     accentColor: "#7B5EA7",
     description:
-      "A layered medley of blueberry, raspberry, and blackberry with a subtle yogurt finish — like your favorite parfait in shake form. Thirty grams of protein and 10g of fiber make every sip count toward your goals.",
+      "A layered medley of blueberry, raspberry, and blackberry with a subtle yogurt finish - like your favorite parfait in shake form. Thirty grams of protein and 10g of fiber make every sip count toward your goals.",
     nutrition: {
       servingSize: "1 scoop (45g)",
       calories: 160,
@@ -149,7 +149,7 @@ const FLAVOR_CONFIG = [
     emoji: "🍪",
     accentColor: "#D4C8B8",
     description:
-      "The nostalgia of a classic cookie sandwich packed into a high-protein shake — with none of the junk. Cocoa cookie pieces and a creamy vanilla base deliver thirty grams of protein and real satisfaction.",
+      "The nostalgia of a classic cookie sandwich packed into a high-protein shake - with none of the junk. Cocoa cookie pieces and a creamy vanilla base deliver thirty grams of protein and real satisfaction.",
     nutrition: {
       servingSize: "1 scoop (45g)",
       calories: 160,
@@ -189,20 +189,20 @@ const FLAVOR_CONFIG = [
   },
 ];
 
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
 // BUNDLE PARENT VARIANT ID
 // Create a product in Shopify with:
-//   • Price: $0.00
-//   • Product type: "dynamic price bundle"
+//   - Price: $0.00
+//   - Product type: "dynamic price bundle"
 // Then paste its variant ID here. Ordergroove uses this to group the line
 // items into a single bundle subscription at checkout.
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
 
 const BUNDLE_PARENT_VARIANT_ID = 47990964289795;
 
-// ═══════════════════════════════════════════════════════════════════════════════
-// PACK SIZES CONFIG — Edit price here to update all pack pricing.
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
+// PACK SIZES CONFIG - Edit price here to update all pack pricing.
+// ===============================================================================
 
 const PACK_SIZES = [
   { count: 12, price: 60,  discount: 0.10, badge: null },
@@ -210,7 +210,7 @@ const PACK_SIZES = [
   { count: 36, price: 180, discount: 0.30, badge: "Best Value" },
 ];
 
-// ─── State ───────────────────────────────────────────────────────────────────
+// --- State -------------------------------------------------------------------
 
 const state = {
   mode: "new",
@@ -219,11 +219,11 @@ const state = {
   quantities: {},
 };
 
-// ─── DOM refs (populated in init) ────────────────────────────────────────────
+// --- DOM refs (populated in init) --------------------------------------------
 
 let els = {};
 
-// ─── Init ────────────────────────────────────────────────────────────────────
+// --- Init --------------------------------------------------------------------
 
 function init() {
   els = {
@@ -260,7 +260,7 @@ function init() {
   });
 }
 
-// ─── Render: pack options ─────────────────────────────────────────────────────
+// --- Render: pack options -----------------------------------------------------
 
 function renderPackOptions() {
   els.packOptions.innerHTML = "";
@@ -329,7 +329,7 @@ function selectPack(count) {
   updateCTA();
 }
 
-// ─── Render: flavor grid ──────────────────────────────────────────────────────
+// --- Render: flavor grid ------------------------------------------------------
 
 function renderFlavorGrid() {
   els.flavorGrid.innerHTML = "";
@@ -409,7 +409,7 @@ function buildStepper(flavor) {
   minusBtn.className = "stepper-btn stepper-minus";
   minusBtn.type = "button";
   minusBtn.setAttribute("aria-label", `Remove one ${flavor.name}`);
-  minusBtn.textContent = "−";
+  minusBtn.textContent = "-";
 
   const qtyEl = document.createElement("span");
   qtyEl.className = "stepper-qty";
@@ -432,7 +432,7 @@ function buildStepper(flavor) {
   return wrap;
 }
 
-// ─── Quantity adjustment (targeted DOM update, no full re-render) ─────────────
+// --- Quantity adjustment (targeted DOM update, no full re-render) -------------
 
 function adjustQty(flavorId, delta) {
   const total = getTotalSelected();
@@ -485,14 +485,14 @@ function getTotalSelected() {
   return Object.values(state.quantities).reduce((sum, q) => sum + q, 0);
 }
 
-// ─── Tally ────────────────────────────────────────────────────────────────────
+// --- Tally --------------------------------------------------------------------
 
 function updateTally() {
   const total = getTotalSelected();
   const packSize = state.packSize || 0;
 
   if (els.tallyText) {
-    els.tallyText.innerHTML = `<span class="tally-count">${total}</span> of ${packSize || "—"} selected`;
+    els.tallyText.innerHTML = `<span class="tally-count">${total}</span> of ${packSize || "-"} selected`;
   }
 
   if (els.tallyFill) {
@@ -501,7 +501,7 @@ function updateTally() {
   }
 }
 
-// ─── Sticky CTA ───────────────────────────────────────────────────────────────
+// --- Sticky CTA ---------------------------------------------------------------
 
 function updateCTA() {
   const total = getTotalSelected();
@@ -518,20 +518,20 @@ function updateCTA() {
 
   if (!isComplete) {
     const remaining = state.packSize - total;
-    els.ctaSummary.innerHTML = `<strong>${state.packSize}-pack</strong> · ${total} of ${state.packSize} selected`;
+    els.ctaSummary.innerHTML = `<strong>${state.packSize}-pack</strong> &middot; ${total} of ${state.packSize} selected`;
     els.ctaBtn.disabled = true;
-    els.ctaBtn.textContent = `${total} of ${state.packSize} selected — keep going`;
+    els.ctaBtn.textContent = `${total} of ${state.packSize} selected - keep going`;
     return;
   }
 
   const discountedPrice = Math.round(pack.price * (1 - pack.discount));
   const pctOff = Math.round(pack.discount * 100);
-  els.ctaSummary.innerHTML = `<strong>${state.packSize}-pack</strong> · <s>$${pack.price}</s> $${discountedPrice}/order · ${pctOff}% off applied at checkout`;
+  els.ctaSummary.innerHTML = `<strong>${state.packSize}-pack</strong> &middot; <s>$${pack.price}</s> $${discountedPrice}/order &middot; ${pctOff}% off applied at checkout`;
   els.ctaBtn.disabled = false;
-  els.ctaBtn.textContent = isEditMode ? `Update Bundle — $${discountedPrice}` : `Add to Subscription — $${discountedPrice}`;
+  els.ctaBtn.textContent = isEditMode ? `Update Bundle - $${discountedPrice}` : `Add to Subscription - $${discountedPrice}`;
 }
 
-// ─── Modal ────────────────────────────────────────────────────────────────────
+// --- Modal --------------------------------------------------------------------
 
 function openModal(flavorId) {
   const flavor = FLAVOR_CONFIG.find((f) => f.id === flavorId);
@@ -572,7 +572,7 @@ function closeModal() {
   document.body.style.overflow = "";
 }
 
-// ─── Nutrition panel ──────────────────────────────────────────────────────────
+// --- Nutrition panel ----------------------------------------------------------
 
 function buildNutritionPanel(n) {
   const panel = document.createElement("div");
@@ -630,7 +630,7 @@ function buildNutritionPanel(n) {
   return panel;
 }
 
-// ─── CTA click handler ────────────────────────────────────────────────────────
+// --- CTA click handler --------------------------------------------------------
 
 async function handleCTAClick() {
   if (els.ctaBtn.disabled) return;
@@ -650,9 +650,9 @@ async function handleCTAClick() {
       els.ctaBtn.classList.remove("loading");
       updateCTA();
     } else {
-      els.ctaBtn.textContent = "Adding to cart…";
+      els.ctaBtn.textContent = "Adding to cart...";
       await addBundleSubscription(lineItems);
-      // Redirect to cart — themes with a slide-out cart drawer can intercept here instead
+      // Redirect to cart - themes with a slide-out cart drawer can intercept here instead
       window.location.href = "/cart";
     }
   } catch (err) {
@@ -670,7 +670,7 @@ function showFeedback(type, message) {
   els.ctaFeedback.textContent = message;
 }
 
-// ─── Edit mode ────────────────────────────────────────────────────────────────
+// --- Edit mode ----------------------------------------------------------------
 
 function initEditMode() {
   const params = new URLSearchParams(window.location.search);
@@ -709,19 +709,19 @@ function initEditMode() {
       updateCTA();
     })
     .catch(() => {
-      showFeedback("error", "Subscription service coming soon — check back shortly.");
+      showFeedback("error", "Subscription service coming soon - check back shortly.");
     });
 }
 
-// ═══════════════════════════════════════════════════════════════════════════════
-// ORDERGROOVE INTEGRATION — Wire these up when credentials arrive
+// ===============================================================================
+// ORDERGROOVE INTEGRATION - Wire these up when credentials arrive
 //
 // Replace the bodies of these three functions with real Ordergroove API calls.
 // The rest of the UI (edit mode, CTA click, pre-fill) already calls them and
 // handles success/error via the returned Promises.
 //
 // Endpoint docs: https://docs.ordergroove.com/reference
-// ═══════════════════════════════════════════════════════════════════════════════
+// ===============================================================================
 
 /**
  * Add bundle to the Shopify cart with Ordergroove line item properties.
@@ -759,7 +759,7 @@ async function addBundleSubscription(lineItems) {
 
 /**
  * Update an existing bundle subscription.
- * @param {string} subscriptionId  — from the og_subscription_id URL param
+ * @param {string} subscriptionId  - from the og_subscription_id URL param
  * @param {Array<{variantId: number, quantity: number}>} lineItems
  * @returns {Promise<void>}
  */
@@ -772,7 +772,7 @@ async function updateBundleSubscription(subscriptionId, lineItems) {
 
 /**
  * Fetch an existing bundle subscription to pre-fill edit mode.
- * @param {string} subscriptionId  — from the og_subscription_id URL param
+ * @param {string} subscriptionId  - from the og_subscription_id URL param
  * @returns {Promise<Array<{variantId: number, quantity: number}>>}
  */
 async function loadBundleSubscription(subscriptionId) {
@@ -782,6 +782,6 @@ async function loadBundleSubscription(subscriptionId) {
   );
 }
 
-// ─── Boot ─────────────────────────────────────────────────────────────────────
+// --- Boot ---------------------------------------------------------------------
 
 document.addEventListener("DOMContentLoaded", init);
