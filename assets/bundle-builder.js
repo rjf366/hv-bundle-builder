@@ -190,13 +190,24 @@ const FLAVOR_CONFIG = [
 ];
 
 // ═══════════════════════════════════════════════════════════════════════════════
+// BUNDLE PARENT VARIANT ID
+// Create a product in Shopify with:
+//   • Price: $0.00
+//   • Product type: "dynamic price bundle"
+// Then paste its variant ID here. Ordergroove uses this to group the line
+// items into a single bundle subscription at checkout.
+// ═══════════════════════════════════════════════════════════════════════════════
+
+const BUNDLE_PARENT_VARIANT_ID = null; // e.g. 47386415999999
+
+// ═══════════════════════════════════════════════════════════════════════════════
 // PACK SIZES CONFIG — Edit price here to update all pack pricing.
 // ═══════════════════════════════════════════════════════════════════════════════
 
 const PACK_SIZES = [
-  { count: 12, price: 60,  badge: null },
-  { count: 24, price: 120, badge: "Most Popular" },
-  { count: 36, price: 180, badge: "Best Value" },
+  { count: 12, price: 60,  discount: 0.10, badge: null },
+  { count: 24, price: 120, discount: 0.25, badge: "Most Popular" },
+  { count: 36, price: 180, discount: 0.30, badge: "Best Value" },
 ];
 
 // ─── State ───────────────────────────────────────────────────────────────────
@@ -268,11 +279,17 @@ function renderPackOptions() {
       card.appendChild(badge);
     }
 
+    const discountedPrice = Math.round(pack.price * (1 - pack.discount));
+    const perUnit = (discountedPrice / pack.count).toFixed(2);
+    const pctOff = Math.round(pack.discount * 100);
+
     card.innerHTML += `
       <div class="pack-count">${pack.count}</div>
       <div class="pack-label">shakes / order</div>
-      <div class="pack-price">$${pack.price}</div>
-      <div class="pack-per-unit">$${(pack.price / pack.count).toFixed(2)} per shake</div>
+      <div class="pack-original-price">$${pack.price}</div>
+      <div class="pack-price">$${discountedPrice}</div>
+      <div class="pack-per-unit">$${perUnit} per shake</div>
+      <div class="pack-discount-pill">${pctOff}% off</div>
     `;
 
     card.addEventListener("click", () => selectPack(pack.count));
@@ -507,9 +524,11 @@ function updateCTA() {
     return;
   }
 
-  els.ctaSummary.innerHTML = `<strong>${state.packSize}-pack</strong> · $${pack.price}/order · Subscription discount applied at checkout`;
+  const discountedPrice = Math.round(pack.price * (1 - pack.discount));
+  const pctOff = Math.round(pack.discount * 100);
+  els.ctaSummary.innerHTML = `<strong>${state.packSize}-pack</strong> · <s>$${pack.price}</s> $${discountedPrice}/order · ${pctOff}% off applied at checkout`;
   els.ctaBtn.disabled = false;
-  els.ctaBtn.textContent = isEditMode ? `Update Bundle — $${pack.price}` : `Add to Subscription — $${pack.price}`;
+  els.ctaBtn.textContent = isEditMode ? `Update Bundle — $${discountedPrice}` : `Add to Subscription — $${discountedPrice}`;
 }
 
 // ─── Modal ────────────────────────────────────────────────────────────────────
@@ -628,13 +647,16 @@ async function handleCTAClick() {
     if (state.mode === "edit") {
       await updateBundleSubscription(state.subscriptionId, lineItems);
       showFeedback("success", "Your bundle has been updated. Changes will apply to your next order.");
+      els.ctaBtn.classList.remove("loading");
+      updateCTA();
     } else {
+      els.ctaBtn.textContent = "Adding to cart…";
       await addBundleSubscription(lineItems);
-      showFeedback("success", "Your subscription bundle was added! Check your email for confirmation.");
+      // Redirect to cart — themes with a slide-out cart drawer can intercept here instead
+      window.location.href = "/cart";
     }
   } catch (err) {
-    showFeedback("error", "Subscription service coming soon — check back shortly.");
-  } finally {
+    showFeedback("error", err.message || "Something went wrong. Please try again.");
     els.ctaBtn.classList.remove("loading");
     updateCTA();
   }
@@ -702,15 +724,37 @@ function initEditMode() {
 // ═══════════════════════════════════════════════════════════════════════════════
 
 /**
- * Create a new bundle subscription.
+ * Add bundle to the Shopify cart with Ordergroove line item properties.
+ * Each item gets __og_parent_product_id so Ordergroove groups them into
+ * a single dynamic bundle subscription at checkout.
  * @param {Array<{variantId: number, quantity: number}>} lineItems
  * @returns {Promise<void>}
  */
 async function addBundleSubscription(lineItems) {
-  console.log("[Ordergroove] addBundleSubscription called with:", lineItems);
-  throw new Error(
-    "addBundleSubscription is not yet wired to Ordergroove. Provide API credentials to complete integration."
-  );
+  if (!BUNDLE_PARENT_VARIANT_ID) {
+    throw new Error(
+      "BUNDLE_PARENT_VARIANT_ID is not set. Create a $0 "dynamic price bundle" product in Shopify and add its variant ID to the config at the top of bundle-builder.js."
+    );
+  }
+
+  const items = lineItems.map(({ variantId, quantity }) => ({
+    id: variantId,
+    quantity,
+    properties: {
+      __og_parent_product_id: String(BUNDLE_PARENT_VARIANT_ID),
+    },
+  }));
+
+  const res = await fetch("/cart/add.js", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({ items }),
+  });
+
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.description || "Failed to add items to cart.");
+  }
 }
 
 /**
