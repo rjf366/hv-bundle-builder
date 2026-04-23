@@ -10,7 +10,7 @@ const FLAVOR_CONFIG = [
   {
     id: "vanilla-bean",
     name: "Vanilla Bean",
-    variantId: 47386415202563,
+    variantId: 44693360312579,
     emoji: "🍦",
     accentColor: "#E5D9C0",
     description:
@@ -37,7 +37,7 @@ const FLAVOR_CONFIG = [
   {
     id: "triple-chocolate",
     name: "Triple Chocolate",
-    variantId: 47386415235331,
+    variantId: 44693358477571,
     emoji: "🍫",
     accentColor: "#6B3A2A",
     description:
@@ -64,7 +64,7 @@ const FLAVOR_CONFIG = [
   {
     id: "strawberry",
     name: "Strawberry",
-    variantId: 47386415300867,
+    variantId: 44693358018819,
     emoji: "🍓",
     accentColor: "#F2A0A0",
     description:
@@ -91,7 +91,7 @@ const FLAVOR_CONFIG = [
   {
     id: "berry-parfait",
     name: "Berry Parfait",
-    variantId: 47386415268099,
+    variantId: 44693353857283,
     emoji: "🫐",
     accentColor: "#7B5EA7",
     description:
@@ -118,7 +118,7 @@ const FLAVOR_CONFIG = [
   {
     id: "greena-colada",
     name: "Greena Colada",
-    variantId: 47881110192387,
+    variantId: 44608124354819,
     emoji: "🥥",
     accentColor: "#A8D5B5",
     description:
@@ -145,7 +145,7 @@ const FLAVOR_CONFIG = [
   {
     id: "cookies-and-cream",
     name: "Cookies & Cream",
-    variantId: 47881110716675,
+    variantId: 44608126714115,
     emoji: "🍪",
     accentColor: "#D4C8B8",
     description:
