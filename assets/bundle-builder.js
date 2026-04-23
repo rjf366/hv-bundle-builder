@@ -733,7 +733,7 @@ function initEditMode() {
 async function addBundleSubscription(lineItems) {
   if (!BUNDLE_PARENT_VARIANT_ID) {
     throw new Error(
-      "BUNDLE_PARENT_VARIANT_ID is not set. Create a $0 "dynamic price bundle" product in Shopify and add its variant ID to the config at the top of bundle-builder.js."
+      "BUNDLE_PARENT_VARIANT_ID is not set. Create a $0 'dynamic price bundle' product in Shopify and add its variant ID to the config at the top of bundle-builder.js."
     );
   }
 
