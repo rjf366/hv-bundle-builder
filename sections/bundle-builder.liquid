@@ -1,0 +1,119 @@
+{{ 'bundle-builder.css' | asset_url | stylesheet_tag }}
+
+<script>
+  window.HV_ASSET_BASE = '{{ "placeholder" | asset_url | remove: "placeholder" }}';
+  window.HV_CUSTOMER = {{ customer | json }};
+</script>
+
+<div class="hv-bundle">
+  <div class="section-inner">
+
+    <!-- ── Login notice (hidden by default; shown in edit mode when not logged in) -->
+    <div id="hv-login-notice" class="login-notice" style="display:none;" role="alert" aria-live="polite"></div>
+
+    <!-- ══════════════════════════════════════════════════════
+         STEP 1 — Pack size
+    ══════════════════════════════════════════════════════ -->
+    <section class="pack-section" aria-labelledby="hv-pack-heading">
+      <p class="eyebrow">Step 1</p>
+      <h2 class="step-heading" id="hv-pack-heading">Choose your pack size</h2>
+      <div class="pack-options" id="hv-pack-options" role="group" aria-label="Pack size options"></div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════════════
+         STEP 2 — Flavor grid
+         data-locked is present on page load so CSS dims this
+         section until the user picks a pack size. JS removes
+         the attribute via flavorSection.removeAttribute('data-locked')
+         inside selectPack().
+    ══════════════════════════════════════════════════════ -->
+    <section
+      class="flavor-section"
+      id="hv-flavor-section"
+      data-locked
+      aria-labelledby="hv-flavor-heading"
+    >
+      <p class="eyebrow">Step 2</p>
+      <h2 class="step-heading" id="hv-flavor-heading">Build your mix</h2>
+
+      <!-- Tally -->
+      <div class="tally-wrap" aria-live="polite" aria-atomic="true">
+        <div class="tally-text" id="hv-tally-text">
+          <span class="tally-count">0</span> of — selected
+        </div>
+        <div class="tally-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="tally-bar-fill" id="hv-tally-fill"></div>
+        </div>
+      </div>
+
+      <!-- Flavor cards -->
+      <div class="flavor-grid" id="hv-flavor-grid" role="list"></div>
+    </section>
+
+  </div><!-- /.section-inner -->
+</div><!-- /.hv-bundle -->
+
+<!-- ══════════════════════════════════════════════════════
+     Sticky CTA bar
+══════════════════════════════════════════════════════ -->
+<div class="bundle-cta" role="region" aria-label="Order summary">
+  <div class="cta-inner">
+    <div class="cta-summary" id="hv-cta-summary" aria-live="polite" aria-atomic="true">
+      Choose a pack size to get started.
+    </div>
+    <button
+      class="cta-btn"
+      id="hv-cta-btn"
+      type="button"
+      disabled
+      aria-disabled="true"
+    >
+      Select a pack size to get started
+    </button>
+  </div>
+  <div class="cta-inner" style="padding-top:0;">
+    <div class="cta-feedback" id="hv-cta-feedback" role="alert" aria-live="assertive"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     Flavor detail modal
+══════════════════════════════════════════════════════ -->
+<div
+  id="hv-modal-overlay"
+  class="modal-overlay"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Flavor details"
+  aria-hidden="true"
+>
+  <div class="modal-panel" id="hv-modal-content">
+    <button class="modal-close" id="hv-modal-close" type="button" aria-label="Close flavor details">&#x2715;</button>
+
+    <div class="modal-img" id="hv-modal-img">
+      <!-- Populated by JS -->
+    </div>
+
+    <div class="modal-body">
+      <h3 class="modal-flavor-name"></h3>
+      <p class="modal-description"></p>
+      <div class="modal-nutrition-slot">
+        <!-- Nutrition panel injected by buildNutritionPanel() -->
+      </div>
+    </div>
+  </div>
+</div>
+
+{{ 'bundle-builder.js' | asset_url | script_tag }}
+
+{% schema %}
+{
+  "name": "Bundle Builder",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Bundle Builder"
+    }
+  ]
+}
+{% endschema %}
