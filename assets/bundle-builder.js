@@ -198,7 +198,7 @@ const FLAVOR_CONFIG = [
 // items into a single bundle subscription at checkout.
 // ═══════════════════════════════════════════════════════════════════════════════
 
-const BUNDLE_PARENT_VARIANT_ID = null; // e.g. 47386415999999
+const BUNDLE_PARENT_VARIANT_ID = 47990964289795;
 
 // ═══════════════════════════════════════════════════════════════════════════════
 // PACK SIZES CONFIG — Edit price here to update all pack pricing.
